@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="900" height="520" rx="16" fill="#f6f9fc"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#4b5d73"/></marker>
+  </defs>
+  <text x="40" y="44" font-size="22" font-weight="700" fill="#10223a">Project architecture</text>
+  <text x="40" y="68" font-size="14" fill="#4b5d73">Two independent versions of the same Bloom filter. No server, no build step, no dependencies.</text>
+
+  <!-- Website -->
+  <rect x="40" y="92" width="400" height="390" rx="16" fill="#ffffff" stroke="#4fb3e8" stroke-width="2"/>
+  <text x="62" y="124" font-size="19" font-weight="700" fill="#10223a">index.html</text>
+  <text x="62" y="146" font-size="13" fill="#4b5d73">Runs fully in the browser (HTML + CSS + JS)</text>
+
+  <rect x="62" y="164" width="356" height="78" rx="10" fill="#e8f3fb" stroke="#4fb3e8"/>
+  <text x="80" y="190" font-size="15" font-weight="700" fill="#10223a">1. Bloom filter core</text>
+  <text x="80" y="212" font-size="13" fill="#4b5d73">FNV-1a hash with seeds, codeFor(), signUp(),</text>
+  <text x="80" y="230" font-size="13" fill="#4b5d73">check(), cancel()</text>
+
+  <rect x="62" y="256" width="356" height="78" rx="10" fill="#e8f3fb" stroke="#4fb3e8"/>
+  <text x="80" y="282" font-size="15" font-weight="700" fill="#10223a">2. Drawing the page</text>
+  <text x="80" y="304" font-size="13" fill="#4b5d73">draw() renders the board, live stats and the</text>
+  <text x="80" y="322" font-size="13" fill="#4b5d73">guest list; say() shows the verdict; log()</text>
+
+  <rect x="62" y="348" width="356" height="78" rx="10" fill="#e8f3fb" stroke="#4fb3e8"/>
+  <text x="80" y="374" font-size="15" font-weight="700" fill="#10223a">3. Buttons and settings</text>
+  <text x="80" y="396" font-size="13" fill="#4b5d73">Sign up, Check, Cancel, slide party, reset,</text>
+  <text x="80" y="414" font-size="13" fill="#4b5d73">sliders for boxes (m) and recipes (k)</text>
+
+  <line x1="240" y1="348" x2="240" y2="338" stroke="#4b5d73" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="240" y1="256" x2="240" y2="246" stroke="#4b5d73" stroke-width="2" marker-end="url(#a)"/>
+  <text x="62" y="456" font-size="13" fill="#4b5d73">Hosted for free on GitHub Pages (static file)</text>
+
+  <!-- Python -->
+  <rect x="470" y="92" width="390" height="390" rx="16" fill="#ffffff" stroke="#ff7a1a" stroke-width="2"/>
+  <text x="492" y="124" font-size="19" font-weight="700" fill="#10223a">bouncer.py</text>
+  <text x="492" y="146" font-size="13" fill="#4b5d73">Plain Python 3, standard library only</text>
+
+  <rect x="492" y="164" width="346" height="78" rx="10" fill="#fff1e6" stroke="#ff7a1a"/>
+  <text x="510" y="190" font-size="15" font-weight="700" fill="#10223a">BloomFilter</text>
+  <text x="510" y="212" font-size="13" fill="#4b5d73">bit list + k seeded SHA-256 hashes</text>
+  <text x="510" y="230" font-size="13" fill="#4b5d73">sign_up(), check(), show_board()</text>
+
+  <rect x="492" y="256" width="346" height="78" rx="10" fill="#fff1e6" stroke="#ff7a1a"/>
+  <text x="510" y="282" font-size="15" font-weight="700" fill="#10223a">SlideBloomFilter (subclass)</text>
+  <text x="510" y="304" font-size="13" fill="#4b5d73">overrides code_for() with the fixed codes</text>
+  <text x="510" y="322" font-size="13" fill="#4b5d73">from the slides, so the class can follow</text>
+
+  <rect x="492" y="348" width="168" height="78" rx="10" fill="#fff1e6" stroke="#ff7a1a"/>
+  <text x="508" y="374" font-size="15" font-weight="700" fill="#10223a">Part 1</text>
+  <text x="508" y="396" font-size="13" fill="#4b5d73">Replays the slide</text>
+  <text x="508" y="414" font-size="13" fill="#4b5d73">party in the terminal</text>
+
+  <rect x="670" y="348" width="168" height="78" rx="10" fill="#fff1e6" stroke="#ff7a1a"/>
+  <text x="686" y="374" font-size="15" font-weight="700" fill="#10223a">Part 2</text>
+  <text x="686" y="396" font-size="13" fill="#4b5d73">1,000 guests: measured</text>
+  <text x="686" y="414" font-size="13" fill="#4b5d73">vs formula FP rate</text>
+
+  <line x1="665" y1="256" x2="665" y2="246" stroke="#4b5d73" stroke-width="2" marker-end="url(#a)"/>
+  <text x="492" y="456" font-size="13" fill="#4b5d73">Run with: python bouncer.py</text>
+</svg>

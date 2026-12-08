@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="900" height="470" rx="16" fill="#f6f9fc"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#4b5d73"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#1d5fd1"/></marker>
+  </defs>
+
+  <text x="40" y="44" font-size="22" font-weight="700" fill="#10223a">1. Sign up: hash the name, tick the boxes</text>
+  <rect x="40" y="70" width="120" height="44" rx="10" fill="#ffffff" stroke="#10223a" stroke-width="2"/>
+  <text x="100" y="98" font-size="18" font-weight="600" fill="#10223a" text-anchor="middle">"Sarah"</text>
+  <rect x="200" y="62" width="150" height="60" rx="10" fill="#e8f3fb" stroke="#4fb3e8" stroke-width="2"/>
+  <text x="275" y="88" font-size="15" font-weight="600" fill="#10223a" text-anchor="middle">3 hash functions</text>
+  <text x="275" y="108" font-size="13" fill="#4b5d73" text-anchor="middle">(the "recipes")</text>
+  <line x1="160" y1="92" x2="196" y2="92" stroke="#4b5d73" stroke-width="2" marker-end="url(#a)"/>
+  <text x="380" y="98" font-size="16" fill="#4b5d73">gives boxes</text>
+  <text x="482" y="98" font-size="18" font-weight="700" fill="#d65e05">2, 5, 9</text>
+  <line x1="350" y1="92" x2="374" y2="92" stroke="#4b5d73" stroke-width="2" marker-end="url(#a)"/>
+
+  <g font-size="16" font-weight="600" text-anchor="middle">
+    <rect x="40"  y="140" width="58" height="58" rx="10" fill="#ffffff" stroke="#d5dfe9" stroke-width="3"/><text x="69"  y="175" fill="#4b5d73">1</text>
+    <rect x="106" y="140" width="58" height="58" rx="10" fill="#ff7a1a" stroke="#d65e05" stroke-width="3"/><text x="135" y="175" fill="#10223a">2</text>
+    <rect x="172" y="140" width="58" height="58" rx="10" fill="#ffffff" stroke="#d5dfe9" stroke-width="3"/><text x="201" y="175" fill="#4b5d73">3</text>
+    <rect x="238" y="140" width="58" height="58" rx="10" fill="#ffffff" stroke="#d5dfe9" stroke-width="3"/><text x="267" y="175" fill="#4b5d73">4</text>
+    <rect x="304" y="140" width="58" height="58" rx="10" fill="#ff7a1a" stroke="#d65e05" stroke-width="3"/><text x="333" y="175" fill="#10223a">5</text>
+    <rect x="370" y="140" width="58" height="58" rx="10" fill="#ffffff" stroke="#d5dfe9" stroke-width="3"/><text x="399" y="175" fill="#4b5d73">6</text>
+    <rect x="436" y="140" width="58" height="58" rx="10" fill="#ffffff" stroke="#d5dfe9" stroke-width="3"/><text x="465" y="175" fill="#4b5d73">7</text>
+    <rect x="502" y="140" width="58" height="58" rx="10" fill="#ffffff" stroke="#d5dfe9" stroke-width="3"/><text x="531" y="175" fill="#4b5d73">8</text>
+    <rect x="568" y="140" width="58" height="58" rx="10" fill="#ff7a1a" stroke="#d65e05" stroke-width="3"/><text x="597" y="175" fill="#10223a">9</text>
+    <rect x="634" y="140" width="58" height="58" rx="10" fill="#ffffff" stroke="#d5dfe9" stroke-width="3"/><text x="663" y="175" fill="#4b5d73">10</text>
+    <rect x="700" y="140" width="58" height="58" rx="10" fill="#ffffff" stroke="#d5dfe9" stroke-width="3"/><text x="729" y="175" fill="#4b5d73">11</text>
+    <rect x="766" y="140" width="58" height="58" rx="10" fill="#ffffff" stroke="#d5dfe9" stroke-width="3"/><text x="795" y="175" fill="#4b5d73">12</text>
+  </g>
+  <text x="40" y="226" font-size="14" fill="#4b5d73">The name itself is never stored. Only the ticks.</text>
+
+  <line x1="40" y1="248" x2="860" y2="248" stroke="#d5dfe9" stroke-width="1.5"/>
+
+  <text x="40" y="284" font-size="22" font-weight="700" fill="#10223a">2. Check at the door: look at the same boxes</text>
+  <rect x="40" y="304" width="250" height="140" rx="14" fill="#ffffff" stroke="#10223a" stroke-width="2"/>
+  <text x="60" y="336" font-size="17" font-weight="700" fill="#10223a">Any box empty?</text>
+  <text x="60" y="366" font-size="15" fill="#4b5d73">Then this name was</text>
+  <text x="60" y="388" font-size="15" fill="#4b5d73">never added.</text>
+  <text x="60" y="424" font-size="18" font-weight="700" fill="#10223a">DEFINITELY NOT</text>
+
+  <rect x="320" y="304" width="250" height="140" rx="14" fill="#ffffff" stroke="#11784a" stroke-width="2"/>
+  <text x="340" y="336" font-size="17" font-weight="700" fill="#10223a">All boxes ticked?</text>
+  <text x="340" y="366" font-size="15" fill="#4b5d73">The name was added,</text>
+  <text x="340" y="388" font-size="15" fill="#4b5d73">or other names filled them.</text>
+  <text x="340" y="424" font-size="18" font-weight="700" fill="#11784a">PROBABLY YES</text>
+
+  <rect x="600" y="304" width="260" height="140" rx="14" fill="#fff4ef" stroke="#c2361b" stroke-width="2"/>
+  <text x="620" y="336" font-size="17" font-weight="700" fill="#c2361b">False positive</text>
+  <text x="620" y="366" font-size="15" fill="#4b5d73">Nina never signed up, but</text>
+  <text x="620" y="388" font-size="15" fill="#4b5d73">Sarah, Mike and Lucy already</text>
+  <text x="620" y="410" font-size="15" fill="#4b5d73">ticked her boxes 3, 6, 9.</text>
+  <text x="620" y="432" font-size="13" fill="#4b5d73">False negatives never happen.</text>
+</svg>
