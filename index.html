@@ -1,0 +1,283 @@
+<title>Party Bouncer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday: a classroom demo that feels like a game
+   IDEA the bouncer's board at a club door: a row of lights he ticks and checks
+   PICTURE the board of boxes drawn large, lighting up live as people sign up and arrive
+   COLOUR sky band, white panels, ink text, orange for ticked boxes
+   TYPE Outfit + Inter
+   LAYOUT band with title and live stats, then the board full width, then controls + verdict beside guest list */
+:root{color-scheme:light dark;--bg:light-dark(#f6f9fc,#0b1726);--panel:light-dark(#ffffff,#13233a);--ink:light-dark(#10223a,#e8f0f8);--soft:light-dark(#4b5d73,#a9bccf);--line:light-dark(#d5dfe9,#2a3d57);--sky:light-dark(#4fb3e8,#1f5f86);--on:#ff7a1a;--onEdge:#d65e05;--ask:light-dark(#1d5fd1,#7fb4ff);--good:light-dark(#11784a,#5fd39a);--bad:light-dark(#c2361b,#ff8a73);--topInk:light-dark(#10223a,#ffffff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sky);color:var(--topInk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,4vw,48px))}
+.top .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
+.top h1{font-size:clamp(34px,5vw,52px);color:var(--topInk)}
+.top p{margin:6px 0 0;color:var(--topInk);max-width:52ch}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stat b{display:block;font:700 clamp(26px,3.4vw,36px)/1 Outfit,sans-serif;white-space:nowrap}
+.stat span{font-size:14px}
+.boardBand{background:var(--panel);border-bottom:1px solid var(--line)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:10px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:6px}
+.box{width:100%;aspect-ratio:1;border:3px solid var(--line);border-radius:14px;display:grid;place-items:center;font:600 22px Outfit,sans-serif;color:var(--soft);background:var(--bg);transition:background .25s,border-color .25s,transform .25s}
+.box.on{background:var(--on);border-color:var(--onEdge);color:#10223a}
+.box.ask{outline:5px solid var(--ask);outline-offset:3px}
+.box.ask.empty{outline-color:var(--bad)}
+.box.pop{transform:scale(1.12)}
+.who{font-size:13px;color:var(--soft);min-height:20px;text-align:center;line-height:1.3}
+.hint{font-size:14px;color:var(--soft);margin:14px 0 0}
+.main .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h2{font-size:22px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+input[type=text]{flex:1 1 200px;font:16px Inter,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=text]:focus{outline:none;border-color:var(--ask)}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--sky) 18%,var(--panel))}
+button:active{transform:translateY(1px)}
+button.main1{background:var(--ink);color:var(--panel)}
+.code{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:15px;color:var(--soft)}
+.chip{font:600 18px Outfit,sans-serif;background:var(--on);color:#10223a;border-radius:8px;padding:4px 12px}
+.verdict{margin-top:16px;border-radius:14px;padding:18px 20px;border:2px solid var(--line)}
+.verdict h3{font-size:clamp(22px,3vw,28px)}
+.verdict p{margin:6px 0 0;color:var(--soft)}
+.verdict.yes{border-color:var(--good)}.verdict.yes h3{color:var(--good)}
+.verdict.no{border-color:var(--ink)}
+.verdict.oops{border-color:var(--bad)}.verdict.oops h3{color:var(--bad)}
+.guests{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.guest{font-size:14px;min-height:36px;border-width:1px}
+.guest.out{border-style:dashed;color:var(--soft)}
+label{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:10px;margin-top:10px}
+input[type=range]{flex:1;accent-color:var(--on)}
+.log{margin:0;padding-left:18px;font-size:14px;color:var(--soft);max-height:180px;overflow:auto}
+.log li{margin-bottom:4px}
+.stack{display:grid;gap:24px}
+@media(max-width:760px){.main .wrap{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}.box{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.box{transition:none}}
+</style>
+
+<header class="band top"><div class="wrap">
+  <div><h1>Party Bouncer</h1><p>A Bloom filter you can play with. Sign people up, then check who gets in at the door.</p></div>
+  <div class="stats">
+    <div class="stat"><b id="sGuests">0</b><span>signed up</span></div>
+    <div class="stat"><b id="sTicked">0/12</b><span>boxes ticked</span></div>
+    <div class="stat"><b id="sChance">0%</b><span>chance a stranger gets in</span></div>
+  </div>
+</div></header>
+
+<section class="band boardBand"><div class="wrap">
+  <div class="board" id="board"></div>
+  <p class="hint" id="hint">Names under the boxes are only for you. The bouncer only sees ticked or empty.</p>
+</div></section>
+
+<main class="band main"><div class="wrap">
+  <div class="card">
+    <h2>At the door</h2>
+    <div class="row" id="form">
+      <input type="text" id="name" placeholder="Type a name, like Nina" autocomplete="off">
+      <button type="button" class="main1" id="signBtn">Sign up</button>
+      <button type="button" id="checkBtn">Check at door</button>
+      <button type="button" id="cancelBtn">Cancel guest</button>
+    </div>
+    <div class="code" id="code"></div>
+    <div class="verdict" id="verdict"><h3>Type a name to start</h3></div>
+  </div>
+  <div class="stack">
+    <div class="card">
+      <h2>Guest list</h2>
+      <div class="guests" id="guests"></div>
+      <div class="row">
+        <button type="button" id="slideBtn">Load the slide party</button>
+        <button type="button" id="resetBtn">Empty the board</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Settings</h2>
+      <label>Boxes <input type="range" id="boxes" min="6" max="40" value="12"> <b id="boxesVal">12</b></label>
+      <label>Recipes per name <input type="range" id="recipes" min="1" max="6" value="3"> <b id="recipesVal">3</b></label>
+      <label><input type="checkbox" id="showWho" checked> Show who ticked each box</label>
+    </div>
+    <div class="card"><h2>What happened</h2><ol class="log" id="log" reversed></ol></div>
+  </div>
+</div></main>
+
+<script>
+{
+// ---------- 1. The Bloom filter ----------
+let numBoxes = 12;          // how many boxes on the board
+let numRecipes = 3;         // how many hash functions ("recipes")
+let boxes = [];             // each box: a list of who ticked it (the bouncer only uses "empty or not")
+let guests = [];            // the real list, only so we can show when the bouncer is wrong
+
+// The codes from the slides, so the demo matches the presentation (12 boxes, 3 recipes).
+const slideCodes = { sarah:[2,5,9], mike:[3,7,9], lucy:[1,6,10], tom:[4,7,10], nina:[3,6,9] };
+
+// A simple hash function (FNV-1a). Same text in, same number out, every time.
+function hash(text, seed) {
+  let h = 2166136261 ^ seed;
+  for (const ch of text) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return h >>> 0;           // make it a positive number
+}
+
+// A name's code: one box number per recipe (numbered from 1, like the slides).
+function codeFor(name) {
+  const key = name.trim().toLowerCase();
+  if (numBoxes === 12 && numRecipes === 3 && slideCodes[key]) return slideCodes[key];
+  const code = [];
+  for (let r = 0; r < numRecipes; r++) code.push(hash(key, r * 7919) % numBoxes + 1);
+  return code;
+}
+
+const isTicked = n => boxes[n - 1].length > 0;
+
+function signUp(name) {
+  for (const n of codeFor(name)) if (!boxes[n - 1].includes(name)) boxes[n - 1].push(name);
+  if (!guests.includes(name)) guests.push(name);
+}
+
+function check(name) {                     // true = probably yes, false = definitely not
+  return codeFor(name).every(isTicked);
+}
+
+function cancel(name) {                    // erasing a guest: empty their boxes (this is the broken idea!)
+  for (const n of codeFor(name)) boxes[n - 1] = [];
+  guests = guests.filter(g => g !== name);
+}
+
+// ---------- 2. Drawing the page ----------
+const $ = id => document.getElementById(id);
+let asked = [];                            // boxes the bouncer is looking at right now
+
+function draw(popped = []) {
+  const showWho = $('showWho').checked;
+  $('board').innerHTML = boxes.map((who, i) => {
+    const n = i + 1, on = who.length > 0;
+    const cls = ['box', on ? 'on' : '', asked.includes(n) ? 'ask' : '', asked.includes(n) && !on ? 'empty' : '', popped.includes(n) ? 'pop' : ''].join(' ');
+    const label = showWho ? who.map(w => w[0].toUpperCase() + w.slice(1)).join(' + ') : '';
+    return `<div class="cell"><div class="${cls}">${n}</div><div class="who">${esc(label)}</div></div>`;
+  }).join('');
+  $('hint').hidden = !showWho;
+
+  const ticked = boxes.filter(b => b.length).length;
+  $('sGuests').textContent = guests.length;
+  $('sTicked').textContent = `${ticked}/${numBoxes}`;
+  // A stranger gets in if all their boxes happen to be ticked: (ticked share) ^ recipes
+  $('sChance').textContent = Math.round((ticked / numBoxes) ** numRecipes * 100) + '%';
+
+  $('guests').innerHTML = guests.length
+    ? guests.map(g => `<button type="button" class="guest" data-name="${esc(g)}">${esc(g)}</button>`).join('')
+    : '<span class="who">Nobody yet. Sign someone up.</span>';
+  if (popped.length) setTimeout(() => document.querySelectorAll('.pop').forEach(b => b.classList.remove('pop')), 250);
+}
+
+function showCode(name) {
+  $('code').innerHTML = `<span>${esc(name)}’s code</span>` + codeFor(name).map(n => `<span class="chip">${n}</span>`).join('');
+}
+
+function say(kind, title, text) {
+  $('verdict').className = 'verdict ' + kind;
+  $('verdict').innerHTML = `<h3>${esc(title)}</h3><p>${esc(text)}</p>`;
+}
+
+function log(text) {
+  $('log').insertAdjacentHTML('afterbegin', `<li>${esc(text)}</li>`);
+}
+
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+const cap = s => s.trim().charAt(0).toUpperCase() + s.trim().slice(1);
+
+// ---------- 3. Buttons ----------
+function doSignUp(name) {
+  asked = [];
+  signUp(name);
+  showCode(name);
+  say('', `${name} signed up`, `Boxes ${codeFor(name).join(', ')} are now ticked. No name is written down.`);
+  log(`${name} signed up and ticked ${codeFor(name).join(', ')}`);
+  draw(codeFor(name));
+}
+
+function doCheck(name) {
+  asked = codeFor(name);
+  showCode(name);
+  const empty = asked.filter(n => !isTicked(n));
+  if (empty.length) {
+    say('no', 'Definitely NOT on the list', `Box ${empty.join(', ')} is empty. If ${name} had signed up, it would be ticked.`);
+    log(`${name} checked: sent home (box ${empty.join(', ')} empty)`);
+  } else if (guests.includes(name)) {
+    say('yes', 'Probably on the list. Come in!', `All ${asked.length} boxes are ticked.`);
+    log(`${name} checked: let in, correctly`);
+  } else {
+    say('oops', 'Let in by mistake! False positive', `${name} never signed up, but other guests already ticked all of these boxes.`);
+    log(`${name} checked: let in by MISTAKE (false positive)`);
+  }
+  draw();
+}
+
+function doCancel(name) {
+  if (!guests.includes(name)) { say('', `${name} isn’t on the list`, 'Only signed-up guests can cancel.'); return; }
+  const code = codeFor(name);
+  cancel(name);
+  asked = [];
+  const hurt = guests.filter(g => !check(g));
+  say(hurt.length ? 'oops' : '', `${name} cancelled. Boxes ${code.join(', ')} erased`,
+    hurt.length ? `Now ${hurt.join(', ')} would be turned away too! That's why basic Bloom filters never delete.`
+                : 'Nobody else was hurt this time, but you got lucky.');
+  log(`${name} cancelled and erased ${code.join(', ')}` + (hurt.length ? `, which broke ${hurt.join(', ')}` : ''));
+  draw();
+}
+
+const nameNow = () => { const v = $('name').value.trim(); if (!v) { $('name').focus(); return ''; } return cap(v); };
+
+$('signBtn').onclick   = () => { const n = nameNow(); if (n) doSignUp(n); };
+$('checkBtn').onclick  = () => { const n = nameNow(); if (n) doCheck(n); };
+$('name').onkeydown     = e => { if (e.key === 'Enter') { e.preventDefault(); const n = nameNow(); if (n) doCheck(n); } };
+$('cancelBtn').onclick = () => { const n = nameNow(); if (n) doCancel(n); };
+$('guests').onclick    = e => { const b = e.target.closest('.guest'); if (b) { $('name').value = b.dataset.name; doCheck(b.dataset.name); } };
+$('showWho').onchange  = () => draw();
+
+function resetBoard(msg) {
+  boxes = Array.from({ length: numBoxes }, () => []);
+  guests = []; asked = [];
+  $('code').innerHTML = '';
+  say('', 'Board is empty', 'Every box starts empty. Sign someone up.');
+  if (msg) log(msg);
+  draw();
+}
+
+function loadSlideParty() {
+  numBoxes = 12; numRecipes = 3;
+  $('boxes').value = 12; $('recipes').value = 3;
+  $('boxesVal').textContent = 12; $('recipesVal').textContent = 3;
+  resetBoard('Loaded the party from the slides');
+  ['Sarah', 'Mike', 'Lucy'].forEach(signUp);
+  log('Sarah, Mike and Lucy signed up');
+  $('name').value = 'Nina';
+  doCheck('Nina');
+}
+
+$('resetBtn').onclick = () => resetBoard('Emptied the board');
+$('slideBtn').onclick = loadSlideParty;
+
+for (const id of ['boxes', 'recipes']) {
+  $(id).oninput = () => {
+    numBoxes = +$('boxes').value; numRecipes = +$('recipes').value;
+    $('boxesVal').textContent = numBoxes; $('recipesVal').textContent = numRecipes;
+    const keep = guests.slice();
+    resetBoard();
+    keep.forEach(signUp);                 // sign everyone up again on the new board
+    draw();
+  };
+}
+
+// Start mid-party: the slide example, with Nina sneaking in.
+loadSlideParty();
+}
+</script>
